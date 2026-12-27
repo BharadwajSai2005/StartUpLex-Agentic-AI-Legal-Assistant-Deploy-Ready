@@ -314,13 +314,24 @@ Answer directly, professionally, and in plain paragraph format.
     agent_executor = AgentExecutor(agent=agent, tools=tools, verbose=True)
 
     try:
+        docs = vectorstore.similarity_search(user_question, k=4)
+        print("Sources used:", [d.metadata.get("source") for d in docs])
+        context = "\n\n".join(d.page_content for d in docs)
+
         result = agent_executor.invoke({
-            "input": user_question,
+            "input": (
+                f"{user_question}\n\n"
+                "Excerpts from Indian legal documents. For legal questions, base your "
+                "answer on them and say clearly if they don't cover something:\n"
+                f"{context}"
+            ),
             "chat_history": formatted_history
         })
         return result["output"]
     except Exception as e:
         return f"I encountered an error while processing your request: {e}"
+
+    
 
 
 def ingest_pdf_bytes(file_bytes: bytes, filename: str) -> dict:
