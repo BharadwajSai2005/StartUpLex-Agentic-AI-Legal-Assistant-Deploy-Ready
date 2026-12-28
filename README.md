@@ -79,5 +79,8 @@ python RAG/data_ingestion.py
 ```
 This will automatically extract, chunk, embed, and save your documents into the FAISS vector store.
 
+## Live Link: 
+https://startuplex-agentic-ai-legal-assistant.onrender.com/
+
 ---
 *⚠️ **Legal Disclaimer:** This system is for educational and triage purposes only and does not constitute official legal advice. Always consult with a licensed attorney for specific legal matters.*
