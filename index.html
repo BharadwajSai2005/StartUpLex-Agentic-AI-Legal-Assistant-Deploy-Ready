@@ -568,7 +568,7 @@
             e.preventDefault();
             
             const email = this.querySelector('input[type="email"]').value.trim();
-            const password = this.querySelector('input[type="password"]').value;
+            const password = document.getElementById('signin-password').value;
             const submitBtn = this.querySelector('.submit-btn');
             
             // Show loading state
