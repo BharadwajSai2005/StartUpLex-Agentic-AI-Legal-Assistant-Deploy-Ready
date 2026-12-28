@@ -314,17 +314,21 @@ Answer directly, professionally, and in plain paragraph format.
     agent_executor = AgentExecutor(agent=agent, tools=tools, verbose=True)
 
     try:
-        docs = vectorstore.similarity_search(user_question, k=4)
-        print("Sources used:", [d.metadata.get("source") for d in docs])
-        context = "\n\n".join(d.page_content for d in docs)
+        message = user_question
+        task_words = ("draft", "review", "checklist")
+        if not any(w in user_question.lower()[:150] for w in task_words):
+            docs = vectorstore.similarity_search(user_question, k=4)
+            print("Sources used:", [d.metadata.get("source") for d in docs])
+            context = "\n\n".join(d.page_content for d in docs)
+            message = (
+                f"{user_question}\n\n"
+                "Background excerpts, which may be irrelevant. Base legal answers "
+                "on the relevant ones and say if they don't cover something:\n"
+                f"{context}"
+            )
 
         result = agent_executor.invoke({
-            "input": (
-                f"{user_question}\n\n"
-                "Excerpts from Indian legal documents. For legal questions, base your "
-                "answer on them and say clearly if they don't cover something:\n"
-                f"{context}"
-            ),
+            "input": message,
             "chat_history": formatted_history
         })
         return result["output"]
