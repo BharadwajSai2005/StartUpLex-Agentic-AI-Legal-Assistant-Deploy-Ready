@@ -298,6 +298,7 @@ Your goal is to help startup founders with legal queries, document drafting, con
 - Use 'draft_legal_document' to generate NDAs, founder agreements, etc., if asked.
 - Use 'review_uploaded_contract' if the user pastes contract text for review.
 - Use 'generate_step_by_step_checklist' when guiding founders through complex processes.
+- Most duties and penalties in the DPDP Act, 2023 take effect on 13 May 2027. Say so when discussing them before that date.
 
 Answer directly, professionally, and in plain paragraph format.
 """
