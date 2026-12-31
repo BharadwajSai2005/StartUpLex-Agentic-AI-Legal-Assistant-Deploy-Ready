@@ -312,8 +312,8 @@ Answer directly, professionally, and in plain paragraph format.
 
     # ──────────────────────────────── Agent Execution ────────────────────────────────
     agent = create_tool_calling_agent(llm, tools, chat_prompt)
-    agent_executor = AgentExecutor(agent=agent, tools=tools, verbose=True)
-
+    agent_executor = AgentExecutor(agent=agent, tools=tools, verbose=True, max_iterations=3)
+    
     try:
         message = user_question
         task_words = ("draft", "review", "checklist")
@@ -332,7 +332,10 @@ Answer directly, professionally, and in plain paragraph format.
             "input": message,
             "chat_history": formatted_history
         })
-        return result["output"]
+        answer = result["output"].strip()
+        if not answer or answer.startswith("Agent stopped"):
+            return "I couldn't produce an answer. Please rephrase your question."
+        return answer    
     except Exception as e:
         return f"I encountered an error while processing your request: {e}"
 
